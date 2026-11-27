@@ -1,0 +1,281 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and emergency safety preferences isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "emergencyNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^[0-9+*#\\-]+$"
+        },
+        "autoAlertOnTimerExpiry": {
+          "type": "boolean"
+        },
+        "shareLiveLocation": {
+          "type": "boolean"
+        },
+        "countdownSeconds": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phoneNumber",
+        "photoUrl",
+        "emergencyNumber",
+        "autoAlertOnTimerExpiry",
+        "shareLiveLocation",
+        "countdownSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrustedContact": {
+      "title": "TrustedContact",
+      "description": "Emergency contact designated by a user to receive SOS notifications.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^\\+?[0-9\\s\\-()]{7,24}$"
+        },
+        "relationship": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "notifyOnSos": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "phone",
+        "relationship",
+        "notifyOnSos",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SosAlert": {
+      "title": "SosAlert",
+      "description": "Recorded emergency SOS activation event with GPS coordinates, shareable Maps link, and delivery status.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "triggerType": {
+          "type": "string",
+          "enum": ["manual_sos", "safety_timer_expired", "assistant_escalation"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["recorded_local_and_cloud", "partial_no_contacts", "gps_unavailable", "cancelled", "resolved"]
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "hasGpsFix": {
+          "type": "boolean"
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "mapsLink": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "notifiedContactIds": {
+          "type": "array"
+        },
+        "deliverySummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "triggerType",
+        "status",
+        "latitude",
+        "longitude",
+        "hasGpsFix",
+        "address",
+        "mapsLink",
+        "notifiedContactIds",
+        "deliverySummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SafetyTimer": {
+      "title": "SafetyTimer",
+      "description": "User-configured travel/solo safety timer that triggers SOS on expiry if not cancelled.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "expiresAtMs": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "confirmed_safe", "expired_triggered", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "label",
+        "durationSeconds",
+        "expiresAtMs",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile and emergency preferences document, readable and writable only by the owner."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": {
+        "$ref": "#/entities/TrustedContact"
+      },
+      "description": "Trusted emergency contacts subcollection owned by the parent user."
+    },
+    "/users/{userId}/sosAlerts/{alertId}": {
+      "schema": {
+        "$ref": "#/entities/SosAlert"
+      },
+      "description": "SOS activation history and active emergency records owned by the parent user."
+    },
+    "/users/{userId}/safetyTimers/{timerId}": {
+      "schema": {
+        "$ref": "#/entities/SafetyTimer"
+      },
+      "description": "Safety timer records owned by the parent user."
+    }
+  }
+}

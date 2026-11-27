@@ -1,0 +1,6 @@
+{
+  "name": "LIFELINE — Smart Emergency & Safety Assistant",
+  "description": "One Tap. Immediate Help. Emergency SOS dispatch, trusted contacts, live GPS & Google Maps, safety timer, and AI emergency guidance.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
